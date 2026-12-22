@@ -1561,13 +1561,6 @@ $('#fc-pdf-btn').onclick = () => {
       <tr>
         <td colspan="2" style="padding:4px 0;"><strong style="color:#64748b;">Período de Referência:</strong> ${esc(fc.period || '—')}</td>
       </tr>
-      <tr>
-        <td style="padding:4px 0;"><strong style="color:#64748b;">Curso:</strong> ${esc(fc.course || '—')}</td>
-        <td style="padding:4px 0;text-align:right;"><strong style="color:#64748b;">Instituição:</strong> ${esc(fc.institution || '—')}</td>
-      </tr>
-      <tr>
-        <td colspan="2" style="padding:4px 0;"><strong style="color:#64748b;">Período:</strong> ${esc(fc.period || '—')}</td>
-      </tr>
     </table>
     <div style="display:flex;gap:14px;">
       <table style="flex:1;border-collapse:collapse;border:1px solid #cbd5e1;">${tableHead}<tbody>${rowsHtml(1, 15)}</tbody></table>
