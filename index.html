@@ -342,7 +342,7 @@ dialog::backdrop{background:rgba(5,14,11,.6)}
       <div class="brand-badge" aria-hidden="true"><svg class="i"><use href="#i-check"/></svg></div>
       <div>
         <h1>Portal Acadêmico &amp; Frequência</h1>
-        <p>Gestão de turmas, chamada diária, ocorrências, grade e cartão mensal</p>
+        <p>Gestão de turmas, registro diário de frequência, ocorrências, grade horária e relatórios</p>
       </div>
     </div>
     <div class="top">
@@ -465,11 +465,11 @@ dialog::backdrop{background:rgba(5,14,11,.6)}
         </div>
       </div>
 
-      <section class="card">
+        <section class="card">
         <div class="sheet-head" style="margin-bottom:10px">
           <div>
             <h2>Cartão de Frequência Mensal</h2>
-            <p class="muted">Dados individuais salvos automaticamente no navegador</p>
+            <p class="muted">Registro individual de frequência salvo localmente no navegador</p>
           </div>
           <div style="display:flex;gap:6px">
             <button type="button" class="btn" id="fc-pdf-btn" style="min-height:40px;padding:6px 12px">PDF</button>
@@ -477,11 +477,11 @@ dialog::backdrop{background:rgba(5,14,11,.6)}
           </div>
         </div>
         <div class="fc-fields">
-          <div><label class="lbl" for="fc-userName">Nome do Aluno(a)</label><input class="field" id="fc-userName" placeholder="Ex.: Nome completo"></div>
-          <div><label class="lbl" for="fc-nb">NB / Matrícula</label><input class="field" id="fc-nb" placeholder="Ex.: 000000"></div>
-          <div><label class="lbl" for="fc-course">Curso / Treinamento</label><input class="field" id="fc-course" placeholder="Ex.: Nome do curso"></div>
-          <div><label class="lbl" for="fc-institution">Instituição</label><input class="field" id="fc-institution" placeholder="Ex.: Nome da instituição"></div>
-          <div class="span2"><label class="lbl" for="fc-period">Período do Curso</label><input class="field" id="fc-period" placeholder="Ex.: DD/MM/AAAA a DD/MM/AAAA"></div>
+          <div><label class="lbl" for="fc-userName">Nome do(a) Participante</label><input class="field" id="fc-userName" placeholder="Ex.: Nome completo"></div>
+          <div><label class="lbl" for="fc-nb">Identificação / Matrícula</label><input class="field" id="fc-nb" placeholder="Ex.: Código ou matrícula"></div>
+          <div><label class="lbl" for="fc-course">Curso / Atividade</label><input class="field" id="fc-course" placeholder="Ex.: Nome do curso ou atividade"></div>
+          <div><label class="lbl" for="fc-institution">Instituição / Unidade</label><input class="field" id="fc-institution" placeholder="Ex.: Nome da instituição"></div>
+          <div class="span2"><label class="lbl" for="fc-period">Período de Referência</label><input class="field" id="fc-period" placeholder="Ex.: DD/MM/AAAA a DD/MM/AAAA"></div>
           <div class="span2"><label class="lbl" for="fc-rubric">Rubrica Padrão (preenchida automaticamente ao marcar P, A ou V)</label><input class="field" id="fc-rubric" placeholder="Ex.: Iniciais ou visto"></div>
         </div>
       </section>
@@ -533,8 +533,8 @@ dialog::backdrop{background:rgba(5,14,11,.6)}
 <dialog id="pasteDlg">
   <div class="sheet-head"><h2>Colar lista de nomes</h2><button type="button" class="icon-btn" data-close aria-label="Fechar"><svg class="i"><use href="#i-x"/></svg></button></div>
   <label class="lbl" for="pasteTextarea">Um nome por linha. Linhas vazias e nomes repetidos são ignorados.</label>
-  <textarea class="field" id="pasteTextarea" placeholder="Aluno 1&#10;Aluno 2&#10;Aluno 3"></textarea>
-  <div class="actions"><button type="button" class="btn primary" id="confirmPasteButton">Adicionar alunos</button></div>
+  <textarea class="field" id="pasteTextarea" placeholder="Participante 1&#10;Participante 2&#10;Participante 3"></textarea>
+  <div class="actions"><button type="button" class="btn primary" id="confirmPasteButton">Adicionar registros</button></div>
 </dialog>
 
 <dialog id="classDlg">
@@ -1552,7 +1552,14 @@ $('#fc-pdf-btn').onclick = () => {
     <table style="width:100%;margin-bottom:18px;font-size:11px;border-collapse:collapse;">
       <tr>
         <td style="padding:4px 0;"><strong style="color:#64748b;">Nome:</strong> ${esc(fc.userName || '—')}</td>
-        <td style="padding:4px 0;text-align:right;"><strong style="color:#64748b;">NB / Matrícula:</strong> ${esc(fc.nb || '—')}</td>
+        <td style="padding:4px 0;text-align:right;"><strong style="color:#64748b;">Identificação / Matrícula:</strong> ${esc(fc.nb || '—')}</td>
+      </tr>
+      <tr>
+        <td style="padding:4px 0;"><strong style="color:#64748b;">Curso / Atividade:</strong> ${esc(fc.course || '—')}</td>
+        <td style="padding:4px 0;text-align:right;"><strong style="color:#64748b;">Instituição / Unidade:</strong> ${esc(fc.institution || '—')}</td>
+      </tr>
+      <tr>
+        <td colspan="2" style="padding:4px 0;"><strong style="color:#64748b;">Período de Referência:</strong> ${esc(fc.period || '—')}</td>
       </tr>
       <tr>
         <td style="padding:4px 0;"><strong style="color:#64748b;">Curso:</strong> ${esc(fc.course || '—')}</td>
