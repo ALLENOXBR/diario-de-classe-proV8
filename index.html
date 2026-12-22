@@ -314,6 +314,7 @@ dialog::backdrop{background:rgba(5,14,11,.6)}
   <symbol id="i-edit" viewBox="0 0 24 24"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></symbol>
   <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/></symbol>
   <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></symbol>
   <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5"/></symbol>
 </svg>
 
@@ -349,6 +350,7 @@ dialog::backdrop{background:rgba(5,14,11,.6)}
       <div class="class-pick"><select id="class-selector" aria-label="Turma"></select><svg class="i"><use href="#i-down"/></svg></div>
       <button type="button" class="icon-btn" id="edit-class-btn" aria-label="Editar dados da turma" title="Editar turma"><svg class="i"><use href="#i-edit"/></svg></button>
       <button type="button" class="icon-btn" id="theme-toggle" aria-label="Alternar tema claro e escuro" title="Tema"><svg class="i"><use href="#i-moon"/></svg></button>
+      <button type="button" class="icon-btn" id="header-settings-btn" aria-label="Senha e backup" title="Configurações"><svg class="i"><use href="#i-gear"/></svg></button>
       <button type="button" class="icon-btn" id="logout-btn" aria-label="Bloquear o app" title="Bloquear"><svg class="i"><use href="#i-lock"/></svg></button>
     </div>
     <div class="meta">
@@ -627,6 +629,7 @@ dialog::backdrop{background:rgba(5,14,11,.6)}
   <p class="muted" style="margin-bottom:10px">Turmas, alunos, chamadas, ocorrências, cartão de frequência e grade em um arquivo JSON.</p>
   <div class="grid2"><button type="button" class="btn" id="exportDataBtn">Exportar backup</button><button type="button" class="btn" id="restoreBtn">Restaurar backup</button></div>
   <input type="file" id="importDataInput" accept=".json" hidden>
+  <button type="button" class="btn danger" id="resetAllDataBtn" style="width:100%;margin-top:12px">Resetar todos os dados</button>
 </dialog>
 
 <div class="toast" id="toast" role="status"><span id="toast-msg"></span><button type="button" id="undo-btn" hidden>Desfazer</button></div>
@@ -637,7 +640,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
 /* ========== constantes e utilitários ========== */
 const $ = s => document.querySelector(s), $$ = s => document.querySelectorAll(s);
-const KEY = 'diarioClassePro_final_v1', SESSION = 'diarioClassePro_logged_v1', SCH_KEY = 'gradeMaster_unified_v1';
+const KEY = 'diarioClassePro_final_v2', SESSION = 'diarioClassePro_logged_v2', SCH_KEY = 'gradeMaster_unified_v2';
 const SCHEMA_VERSION = 2;
 const ST = { P: 'Presente', F: 'Falta', J: 'Justificado' };
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -1393,9 +1396,12 @@ $('#diary-content').onclick = e => {
 };
 
 // Configurações e backup
-$('#settings-btn').onclick = () => { $('#requireLogin').checked = !!state.requireLogin; $('#newPassword').value = ''; $('#lessonMin').value = Number(grid().lessonMin) || 45; $('#breakMin').value = Number(grid().breakMin) || 30; open('#settingsDlg'); };
+const openSettings = () => { $('#requireLogin').checked = !!state.requireLogin; $('#newPassword').value = ''; $('#lessonMin').value = Number(grid().lessonMin) || 45; $('#breakMin').value = Number(grid().breakMin) || 30; open('#settingsDlg'); };
+$('#settings-btn').onclick = openSettings;
+$('#header-settings-btn').onclick = openSettings;
 $('#settings-form').onsubmit = async e => {
-  e.preventDefault(); const np = $('#newPassword').value;
+  e.preventDefault();
+  const np = $('#newPassword').value;
   if (np) { if (np.length < 4) return toast('A senha precisa de pelo menos 4 caracteres.', 'error'); await setPassword(np); }
   state.requireLogin = $('#requireLogin').checked;
   if (state.requireLogin) sessionStorage.setItem(SESSION, 'true');
@@ -1417,6 +1423,16 @@ $('#importDataInput').onchange = async e => {
     $('#settingsDlg').close(); render(); renderSchedule(); renderFreqCard(); toast('Backup restaurado.');
   });
 };
+$('#resetAllDataBtn').onclick = () => ask('Resetar todos os dados?', 'Isso apagará todas as turmas, alunos, chamadas, ocorrências, grade e cartão salvos localmente neste navegador.', 'Apagar tudo', () => {
+  try {
+    localStorage.removeItem(KEY);
+    localStorage.removeItem(SCH_KEY);
+    localStorage.removeItem('diarioClassePro_final_v1');
+    localStorage.removeItem('gradeMaster_unified_v1');
+    sessionStorage.removeItem(SESSION);
+  } catch {}
+  location.reload();
+});
 
 // Grade
 $('#days').onclick = e => { const b = e.target.closest('[data-d]'); if (b) { selDay = +b.dataset.d; renderSchedule(); } };
